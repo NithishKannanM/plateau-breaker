@@ -9,7 +9,7 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Changed
 
-- The README is now the user guide only, at about a fifth of its former
+- The README is now the user guide only, at under a quarter of its former
   length. The evaluation moved, unchanged, to `docs/EVALUATION.md` and the
   documented limitations to `docs/LIMITATIONS.md`. `scripts/check_readme.py`
   now checks the figures in all three files against `metrics.json`.
