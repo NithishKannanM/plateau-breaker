@@ -35,11 +35,12 @@ the interesting surface is narrower than it looks:
 ## What is not a vulnerability
 
 - **A detector miss or a false trip.** Plateau's recall and false-trip rates are
-  measured, published and imperfect; `README.md` lists the classes it misses.
+  measured, published and imperfect; `docs/LIMITATIONS.md` lists the classes
+  it misses.
   An agent trace that gets past the breaker is a measurement result, not a
   security finding. Open a measurement dispute issue instead.
 - **The `idempotent: true` declaration being trusted.** It is a promise the tool
-  author makes and Plateau cannot verify. The README documents this as a burden
+  author makes and Plateau cannot verify. `docs/LIMITATIONS.md` documents this as a burden
   on the caller rather than a capability. A deployer who omits it gets a false
   trip; one who wrongly asserts it gets a missed stall. Both are the documented
   design.

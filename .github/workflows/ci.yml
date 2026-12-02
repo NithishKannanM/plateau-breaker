@@ -22,10 +22,10 @@ concurrency:
 
 jobs:
   # Rule 1 gets its own gate. check_readme.py imports nothing outside the
-  # standard library, so this answers "is every number in the README still
-  # backed by a measurement" in seconds, without building torch.
+  # standard library, so this answers "is every number in the README and
+  # docs/ still backed by a measurement" in seconds, without building torch.
   rule-1:
-    name: Rule 1 — every README figure traces to a measurement
+    name: Rule 1 — every documented figure traces to a measurement
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7

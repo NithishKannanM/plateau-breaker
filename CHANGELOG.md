@@ -7,6 +7,15 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+### Changed
+
+- The README is now the user guide only, at under a quarter of its former
+  length. The evaluation moved, unchanged, to `docs/EVALUATION.md` and the
+  documented limitations to `docs/LIMITATIONS.md`. `scripts/check_readme.py`
+  now checks the figures in all three files against `metrics.json`.
+- README links are absolute, so they work on the PyPI project page.
+- CI moved its remaining actions to their Node 24 majors.
+
 ## [0.1.0] - 2026-12-02
 
 First release prepared for distribution. Everything below is the work of turning
