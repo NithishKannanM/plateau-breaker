@@ -7,6 +7,8 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-02
+
 First release prepared for distribution. Everything below is the work of turning
 a hackathon measurement artifact into an installable tool; the detector's
 behaviour is unchanged except where noted -- most importantly the stall rule --

@@ -14,7 +14,7 @@ credited in the advisory unless you prefer otherwise.
 
 ## Supported versions
 
-The project is pre-1.0 and not yet on PyPI. Only `main` receives fixes.
+The project is pre-1.0. Fixes go to `main` and ship in the next release; older releases are not patched.
 
 ## What is in scope
 
