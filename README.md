@@ -28,21 +28,24 @@ Three things to know before you use these numbers:
 ## Install
 
 ```bash
-pip install "plateau-breaker @ git+https://github.com/NithishKannanM/plateau-breaker"
+pip install plateau-breaker
 plateau-breaker download        # one-time, ~90 MB encoder snapshot
 ```
 
-The package is not on PyPI yet, so it installs straight from this repository.
-The distribution name is `plateau-breaker`; the import name is
-`plateau_breaker`. (`plateau` on PyPI is an unrelated project — do not
-`pip install plateau`.)
+The PyPI name is `plateau-breaker`; the import name is `plateau_breaker`.
+(`plateau` on PyPI is an unrelated project — do not `pip install plateau`.)
 
 `torch` from PyPI defaults to the CUDA build on Linux, which is roughly 2.7 GB <!-- external -->
 of packages Plateau never uses. For a CPU-only install:
 
 ```bash
-pip install "plateau-breaker @ git+https://github.com/NithishKannanM/plateau-breaker" \
-    --extra-index-url https://download.pytorch.org/whl/cpu
+pip install plateau-breaker --extra-index-url https://download.pytorch.org/whl/cpu
+```
+
+To run the unreleased `main` instead:
+
+```bash
+pip install "plateau-breaker @ git+https://github.com/NithishKannanM/plateau-breaker"
 ```
 
 After `download`, the encoder runs offline — there is no network call in the
