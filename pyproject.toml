@@ -40,10 +40,10 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/AkulRanjan/Plateau-obs"
-Repository = "https://github.com/AkulRanjan/Plateau-obs"
-Issues = "https://github.com/AkulRanjan/Plateau-obs/issues"
-Changelog = "https://github.com/AkulRanjan/Plateau-obs/blob/main/CHANGELOG.md"
+Homepage = "https://github.com/NithishKannanM/plateau-breaker"
+Repository = "https://github.com/NithishKannanM/plateau-breaker"
+Issues = "https://github.com/NithishKannanM/plateau-breaker/issues"
+Changelog = "https://github.com/NithishKannanM/plateau-breaker/blob/main/CHANGELOG.md"
 
 [project.scripts]
 plateau-breaker = "plateau_breaker.__main__:main"

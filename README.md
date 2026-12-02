@@ -1,4 +1,4 @@
-# Plateau-obs
+# plateau-breaker
 
 A semantic circuit breaker for autonomous AI agents. Detects when an agent has
 stopped learning, even when its actions keep changing.
@@ -28,18 +28,21 @@ Three things to know before you use these numbers:
 ## Install
 
 ```bash
-pip install plateau-breaker
+pip install "plateau-breaker @ git+https://github.com/NithishKannanM/plateau-breaker"
 plateau-breaker download        # one-time, ~90 MB encoder snapshot
 ```
 
-The PyPI name is `plateau-breaker`; the import name is `plateau_breaker`.
-(`plateau` on PyPI is an unrelated project.)
+The package is not on PyPI yet, so it installs straight from this repository.
+The distribution name is `plateau-breaker`; the import name is
+`plateau_breaker`. (`plateau` on PyPI is an unrelated project — do not
+`pip install plateau`.)
 
 `torch` from PyPI defaults to the CUDA build on Linux, which is roughly 2.7 GB <!-- external -->
 of packages Plateau never uses. For a CPU-only install:
 
 ```bash
-pip install plateau-breaker --extra-index-url https://download.pytorch.org/whl/cpu
+pip install "plateau-breaker @ git+https://github.com/NithishKannanM/plateau-breaker" \
+    --extra-index-url https://download.pytorch.org/whl/cpu
 ```
 
 After `download`, the encoder runs offline — there is no network call in the
@@ -962,3 +965,10 @@ is never redistributed here.
 ## Citing this
 
 See [CITATION.cff](CITATION.cff), or use GitHub's "Cite this repository" button.
+
+## Origins
+
+Plateau began as a team project at the VIT Chennai Frontier AI Hackathon
+(July 2026), developed in [AkulRanjan/Plateau-obs](https://github.com/AkulRanjan/Plateau-obs).
+This repository continues it; the full history is preserved, so every earlier
+commit keeps its original author.

@@ -7,8 +7,7 @@ type: software
 authors:
   - given-names: Akul
     family-names: Ranjan
-    email: akulranjan06@gmail.com
-repository-code: "https://github.com/AkulRanjan/Plateau-obs"
+repository-code: "https://github.com/NithishKannanM/plateau-breaker"
 abstract: >-
   Plateau detects when an autonomous agent has stopped learning, rather than
   when it has started repeating itself. Each turn is read on two dials computed
