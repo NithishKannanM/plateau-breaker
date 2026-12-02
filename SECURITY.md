@@ -5,8 +5,7 @@
 Please report security issues privately, not in the public issue tracker.
 
 Use [GitHub's private vulnerability
-reporting](https://github.com/AkulRanjan/Plateau-obs/security/advisories/new),
-or email **akulranjan06@gmail.com**.
+reporting](https://github.com/NithishKannanM/plateau-breaker/security/advisories/new).
 
 Include what you were running, what you observed, and what an attacker could do
 with it. You will get an acknowledgement within a week. This is a small project
@@ -15,7 +14,7 @@ credited in the advisory unless you prefer otherwise.
 
 ## Supported versions
 
-The project is pre-1.0 and unreleased. Only `main` receives fixes.
+The project is pre-1.0 and not yet on PyPI. Only `main` receives fixes.
 
 ## What is in scope
 

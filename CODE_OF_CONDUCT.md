@@ -71,8 +71,9 @@ representative at an online or offline event.
 ## Enforcement
 
 Instances of abusive, harassing, or otherwise unacceptable behavior may be
-reported to the community leaders responsible for enforcement at
-**akulranjan06@gmail.com**.
+reported privately to the project maintainer through the repository's
+[private reporting form](https://github.com/NithishKannanM/plateau-breaker/security/advisories/new) — mark the report as a
+conduct issue rather than a vulnerability.
 
 All complaints will be reviewed and investigated promptly and fairly.
 

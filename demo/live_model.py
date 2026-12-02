@@ -226,7 +226,7 @@ class OpenAICompatibleModel:
         }
         if self.provider == "openrouter":
             # Optional, and only affects OpenRouter's public leaderboards.
-            headers["HTTP-Referer"] = "https://github.com/AkulRanjan/Plateau-obs"
+            headers["HTTP-Referer"] = "https://github.com/NithishKannanM/plateau-breaker"
             headers["X-Title"] = "Plateau"
         return headers
 
