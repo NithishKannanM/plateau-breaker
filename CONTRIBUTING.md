@@ -7,13 +7,14 @@ this repository different from most:
 > produced it and wrote it into `metrics.json`.**
 
 That is not a style preference. `scripts/check_readme.py` fails the build if a
-figure in `README.md` is not backed by a measurement in `metrics.json`. If you
+figure in `README.md`, `docs/EVALUATION.md` or `docs/LIMITATIONS.md` is not backed by a measurement in `metrics.json`. If you
 want to claim something is faster, tighter, or more accurate, the contribution
 is the script that measures it. The prose comes after.
 
-The project also documents its own bad results. `README.md` has a section called
-"Our worst numbers, stated plainly" and another called "Everything wrong with
-this benchmark, listed". A pull request that quietly drops an unflattering
+The project also documents its own bad results. `docs/EVALUATION.md` has a
+section called "Our worst numbers, stated plainly" and another called
+"Everything wrong with this benchmark, listed", and `docs/LIMITATIONS.md` lists
+what the detector cannot do. A pull request that quietly drops an unflattering
 measurement will not be merged; one that adds an unflattering measurement is
 exactly what this project is for.
 
@@ -88,7 +89,7 @@ Run these before opening a pull request. All of them pass on `main`.
 | Command | What it guards |
 |---|---|
 | `python -m pytest` | 165 passed, 2 skipped. The two skips are `test_langgraph_example.py`; LangGraph lives in a separate environment. |
-| `python scripts/check_readme.py` | Rule 1. Every decimal figure in `README.md` traces to `metrics.json`. |
+| `python scripts/check_readme.py` | Rule 1. Every decimal figure in `README.md`, `docs/EVALUATION.md` or `docs/LIMITATIONS.md` traces to `metrics.json`. |
 | `python scripts/check_env.py` | Rule 3. Reports pin drift in the installed stack. |
 | `cd web && npm run check` | Parity, demo contract, ownership, contrast, SSR render, build, offline. |
 | `cd web && npm run verify` | The above plus the two visual checks, which drive real headless Chrome. |
@@ -127,7 +128,9 @@ This is the main workflow, and it has a fixed shape.
    a result can always be tied to the model that produced it.
 5. **Record the full grid and the raw per-configuration results**, not just the
    summary. Someone will want to re-derive your headline from the rows.
-6. **Then**, and only then, quote the numbers in `README.md`, and run
+6. **Then**, and only then, quote the numbers — results and their caveats in
+   `docs/EVALUATION.md`, a headline in `README.md` only if it changes the
+   summary there — and run
    `python scripts/check_readme.py`.
 
 ### Things that have already gone wrong here

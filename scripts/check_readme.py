@@ -1,4 +1,4 @@
-"""Every number in the README must exist in metrics.json.
+"""Every number in the README and its evaluation docs must exist in metrics.json.
 
 Rule 1 says no number appears in any document unless a script in this repo
 produced it and wrote it into metrics.json. Nothing enforced that. The coupling
@@ -8,8 +8,10 @@ broke the tests and left the README quietly wrong, which is the worst of both:
 the reader trusts a stale number and the suite is green.
 
 This closes the loop from the document end. It extracts every decimal figure
-from README.md and asserts each one appears somewhere in metrics.json, at the
-same rounding.
+from README.md and the documents the evidence moved into (``DOCUMENTS``) and
+asserts each one appears somewhere in metrics.json, at the same rounding. The
+README was split in two in December 2026; the check follows the numbers, not
+the file name.
 
 It is deliberately a *containment* check, not a schema:
 
@@ -40,10 +42,16 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-README = ROOT / "README.md"
+#: Every document whose figures Rule 1 covers. Add a file here when measured
+#: numbers move into it, or they stop being checked.
+DOCUMENTS = (
+    ROOT / "README.md",
+    ROOT / "docs" / "EVALUATION.md",
+    ROOT / "docs" / "LIMITATIONS.md",
+)
 METRICS = ROOT / "metrics.json"
 
-#: Put this on a README line whose figures come from outside this repo.
+#: Put this on a document line whose figures come from outside this repo.
 ALLOW = "<!-- external -->"
 
 #: Decimal figures only -- see the module docstring.
@@ -98,35 +106,45 @@ def main() -> int:
     parser.add_argument("--verbose", action="store_true")
     args = parser.parse_args()
 
-    if not README.exists() or not METRICS.exists():
-        print("cannot find README.md or metrics.json", file=sys.stderr)
+    missing = [p for p in (*DOCUMENTS, METRICS) if not p.exists()]
+    if missing:
+        names = ", ".join(str(p.relative_to(ROOT)) for p in missing)
+        print(f"cannot find {names}", file=sys.stderr)
         return 1
 
     doc = json.loads(METRICS.read_text(encoding="utf-8"))
     backed = numbers_in_metrics(doc, set())
-    found = figures_in_readme(README.read_text(encoding="utf-8"))
 
-    unbacked = {v: lines for v, lines in found.items() if v not in backed}
+    total = 0
+    unbacked: dict[str, dict[str, list[int]]] = {}
+    for path in DOCUMENTS:
+        name = str(path.relative_to(ROOT))
+        found = figures_in_readme(path.read_text(encoding="utf-8"))
+        total += len(found)
+        print(f"  {name:<24} {len(found)} figures")
+        if args.verbose:
+            for value, lines in sorted(found.items()):
+                mark = "ok  " if value in backed else "MISS"
+                print(f"    {mark}  {value:<12} line(s) {lines}")
+        misses = {v: lines for v, lines in found.items() if v not in backed}
+        if misses:
+            unbacked[name] = misses
 
-    print(f"  README figures checked   {len(found)}")
-    print(f"  backed by metrics.json   {len(found) - len(unbacked)}")
+    n_unbacked = sum(len(m) for m in unbacked.values())
+    print(f"  backed by metrics.json   {total - n_unbacked} of {total}")
     print(f"  metrics.json keys        {', '.join(sorted(doc))}")
 
-    if args.verbose:
-        for value, lines in sorted(found.items()):
-            mark = "ok  " if value not in unbacked else "MISS"
-            print(f"    {mark}  {value:<12} line(s) {lines}")
-
     if not unbacked:
-        print("\n  every README figure traces to a measurement.\n")
+        print("\n  every documented figure traces to a measurement.\n")
         return 0
 
-    print(f"\n  {len(unbacked)} figure(s) appear in the README but in no metrics block:\n")
-    for value, lines in sorted(unbacked.items()):
-        print(f"    {value:<12} README.md line(s) {lines}")
+    print(f"\n  {n_unbacked} figure(s) appear in a document but in no metrics block:\n")
+    for name, misses in unbacked.items():
+        for value, lines in sorted(misses.items()):
+            print(f"    {value:<12} {name} line(s) {lines}")
     print()
     print("  Either the number is stale -- re-read it from metrics.json -- or it")
-    print("  was never measured, in which case it must not be in the README.")
+    print("  was never measured, in which case it must not be in the document.")
     print(f"  If it is genuinely an external figure, mark the line with {ALLOW}.\n")
     return 1
 

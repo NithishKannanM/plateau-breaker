@@ -19,7 +19,7 @@ measures recall 0.67 at a false-trip rate of 0.38 -- it would stop more than
 a third of healthy runs, and a plain turn counter does as well on that corpus.
 That is why ``enforce`` defaults to False. Pass ``PlateauGuard(enforce=True)``
 only once you have tuned it on your own traces.
-See the README for the per-benchmark split, which differs sharply (GAIA 0.44
+See docs/EVALUATION.md for the per-benchmark split, which differs sharply (GAIA 0.44
 false-trip, SWE-Bench 0.25) and should never be averaged.
 """
 

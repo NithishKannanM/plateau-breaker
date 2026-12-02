@@ -20,7 +20,7 @@ Before / after, where a number moved:
 
 - [ ] `python -m pytest` passes
 - [ ] `python scripts/check_readme.py` passes — every figure in the README
-      traces to a measurement (rule 1)
+      and `docs/` traces to a measurement (rule 1)
 - [ ] `cd web && npm run check` passes, if anything under `web/` changed
 - [ ] I re-ran every script whose `metrics.json` block my change invalidates,
       and committed the regenerated `metrics.json`
@@ -36,7 +36,7 @@ Before / after, where a number moved:
 
 <!--
 This project documents its own bad results; see "Our worst numbers, stated
-plainly" in the README. If your change makes something slower, wider, less
+plainly" in docs/EVALUATION.md. If your change makes something slower, wider, less
 accurate, or less certain, say so here. A tradeoff stated is reviewable. A
 tradeoff omitted is the thing that gets found later.
 -->

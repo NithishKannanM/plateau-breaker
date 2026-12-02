@@ -11,7 +11,7 @@ body:
         enough detail to settle it.
 
         Findings that make the project look worse are welcome and have their own
-        section of the README.
+        section of docs/EVALUATION.md.
 
   - type: input
     id: key
